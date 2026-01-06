@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitobni o‘chirish</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+
+        .card {
+            max-width: 450px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .warning strong {
+            color: #dc3545;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            line-height: 35px;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🗑 Kitobni o‘chirish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <p class="warning">
+            Siz rostdan ham
+            <strong>"{{ object }}"</strong>
+            kitobini o‘chirmoqchimisiz?
+        </p>
+
+        <input type="submit" value="O‘chirish" class="btn btn-delete">
+        <a href="javascript:history.back()" class="btn btn-cancel">Bekor qilish</a>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitoblar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background-color: #2c7be5;
+            color: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2c7be5;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .add-btn {
+            display: block;
+            width: 150px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Kitoblar ro‘yxati</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nomi</th>
+            <th>Sahifalar soni</th>
+            <th>Ko‘rish</th>
+            <th>Tahrirlash</th>
+            <th>O‘chirish</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in object_list %}
+        <tr>
+            <td>{{ book.name }}</td>
+            <td>{{ book.pages }}</td>
+            <td><a href="{% url "book_view" book.id %}">Ko‘rish</a></td>
+            <td><a href="{% url "book_edit" book.id %}">Tahrirlash</a></td>
+            <td><a href="{% url "book_delete" book.id %}">O‘chirish</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url "book_new" %}" class="add-btn">➕ Yangi kitob</a>
+
+</body>
+</html>
